@@ -65,7 +65,7 @@ export default function LoginForm() {
 							</Button>
 						</div>
 					</div>
-					<Button className="mt-10 w-full p-6 font-semibold rounded-sm">
+					<Button type="submit" disabled={loading} className="mt-10 w-full p-6 font-semibold rounded-sm">
 						Login
 					</Button>
 				</form>
