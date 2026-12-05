@@ -11,6 +11,9 @@ export const auth = betterAuth({
 		enabled: true
 	},
 	plugins: [
-		admin()
+		admin({
+			defaultRole: "guest",
+			adminRoles: ["admin"]
+		})
 	]
 });

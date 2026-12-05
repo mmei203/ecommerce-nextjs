@@ -7,9 +7,12 @@ import {
 	CardHeader,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { authClient, signIn } from "@/lib/auth-client";
+import { signInEmail } from "better-auth/api";
 import { Eye, EyeClosedIcon } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { FormEvent, useState } from "react";
 
 export default function LoginForm() {
 	const [email, setEmail] = useState("");
@@ -19,6 +22,34 @@ export default function LoginForm() {
 
 	const [error, setError] = useState("");
 	const [loading, setLoading] = useState(false);
+
+	const router = useRouter()
+
+	async function handleSubmit(e: FormEvent) {
+		e.preventDefault();
+		setError("");
+		setLoading(true);
+
+		const { error: authError } = await signIn.email(
+			{ email, password },
+			{
+				async onSuccess(context) {
+					const { data: session } = await authClient.getSession()
+
+					if (session?.user.role === "admin") {
+						router.push("/admin")
+					} else {
+						router.push("/")
+					}
+					router.refresh
+				},
+				onError(context) {
+					setError(context.error.message || "Wrong email or password") 
+				},
+			},
+		);
+		setLoading(false)
+	}
 	return (
 		<Card className="w-2xs lg:min-w-xl lg:p-10 p-4 py-6 rounded-2xl">
 			<CardHeader>
@@ -26,7 +57,7 @@ export default function LoginForm() {
 				<p>Login to your account</p>
 			</CardHeader>
 			<CardContent>
-				<form>
+				<form onSubmit={handleSubmit}>
 					<div className="my-5">
 						<label htmlFor="email" className="lg:text-xl font-bold">
 							Email
@@ -36,6 +67,8 @@ export default function LoginForm() {
 							id="email"
 							placeholder="johndoe@gmail.com"
 							className="p-5 rounded-sm"
+							value={email}
+							onChange={(e) => setEmail(e.target.value)}
 						/>
 					</div>
 					<div>
@@ -47,9 +80,10 @@ export default function LoginForm() {
 								type={showPassword ? "password" : "text"}
 								id="password"
 								className="p-5 rounded-sm"
+								value={password}
+								onChange={(e) => setPassword(e.target.value)}
 							/>
 							<Button
-								
 								className="p-5 rounded-sm"
 								onClick={() => setShowPassword((prev) => !prev)}
 							>
@@ -65,8 +99,13 @@ export default function LoginForm() {
 							</Button>
 						</div>
 					</div>
-					<Button type="submit" disabled={loading} className="mt-10 w-full p-6 font-semibold rounded-sm">
-						Login
+					{error && <p className="text-destructive">{error}</p>}
+					<Button
+						type="submit"
+						disabled={loading}
+						className="mt-10 w-full p-6 font-semibold rounded-sm"
+					>
+						{loading ? "Logging in..." : "Login"}
 					</Button>
 				</form>
 			</CardContent>
