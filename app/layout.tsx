@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import { Montserrat, Gelasio } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/layout/navbar";
 
 const fontSans = Montserrat({
 	subsets: ["latin"],
@@ -29,6 +30,7 @@ export default function RootLayout({
 			<body
 				className={`${fontSans.variable} ${fontSerif.variable} antialiased`}
 			>
+				<Navbar/>
 				{children}
 			</body>
 		</html>
