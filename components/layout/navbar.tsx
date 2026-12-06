@@ -1,6 +1,13 @@
 "use client";
-import { auth } from "@/lib/auth";
-import { Building2, ClipboardListIcon, HeadsetIcon, LayoutDashboardIcon, Menu, SettingsIcon, ShoppingBagIcon } from "lucide-react";
+import {
+	Building2,
+	ClipboardListIcon,
+	HeadsetIcon,
+	LayoutDashboardIcon,
+	Menu,
+	SettingsIcon,
+	ShoppingBagIcon,
+} from "lucide-react";
 import Link from "next/link";
 import {
 	Drawer,
@@ -11,16 +18,14 @@ import {
 	DrawerTrigger,
 } from "../ui/drawer";
 import { Button } from "../ui/button";
-import { useRouter } from "next/navigation";
 import { useMediaQuery } from "@/hooks/mediaQuery";
 import { authClient } from "@/lib/auth-client";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Separator } from "../ui/separator";
 
 export default function Navbar() {
-	const router = useRouter();
 	const isDesktop = useMediaQuery("(min-width: 768px)");
-	const { data: session, isPending } = authClient.useSession();
+	const { data: session } = authClient.useSession();
 	return (
 		<nav className="py-5 px-10 min-w-full bg-primary flex justify-between items-center">
 			<Link href="/" className="flex gap-2 text-primary-foreground">
@@ -119,7 +124,9 @@ export default function Navbar() {
 				</>
 			) : (
 				// NON MOBILE
-				<></>
+					<>
+						
+					</>
 			)}
 		</nav>
 	);
