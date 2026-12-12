@@ -1,5 +1,12 @@
 export const instant = false;
 
+import AdminSidebar from "@/components/layout/admin/sidebar";
+import Navbar from "@/components/layout/navbar";
+import {
+	SidebarInset,
+	SidebarProvider,
+	SidebarTrigger,
+} from "@/components/ui/sidebar";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -23,5 +30,21 @@ export default async function AdminLayout({
 		redirect("/");
 	}
 
-	return <main>{children}</main>;
+	return (
+		<div>
+			<SidebarProvider>
+				<AdminSidebar />
+				<SidebarInset>
+					<header className="shrink-0">
+						<Navbar/>
+						
+					</header>
+
+					<main className="min-w-full min-h-full">
+						{children}
+					</main>
+				</SidebarInset>
+			</SidebarProvider>
+		</div>
+	);
 }
