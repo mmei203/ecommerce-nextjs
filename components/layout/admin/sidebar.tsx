@@ -16,7 +16,7 @@ export default function AdminSidebar() {
 			<SidebarHeader className="flex flex-row items-center p-5 border rounded-xl">
 				<Avatar className="size-15">
 					<AvatarFallback className="font-semibold text-primary text-lg">
-						{session?.user.name.slice(0, 2)}
+						{session?.user.name?.slice(0, 2)}
 					</AvatarFallback>
 				</Avatar>
 				<div>
