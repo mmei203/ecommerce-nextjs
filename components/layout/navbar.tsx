@@ -25,7 +25,7 @@ export default function Navbar() {
 				<>{session?.user.role === "admin" ? <AdminDrawer /> : <></>}</>
 			) : (
 					// NON MOBILE
-					<><SidebarTrigger size='lg' variant='link' className='text-white hover:text-primary hover:bg-white'/></>
+					<><SidebarTrigger size='lg' variant='outline' className='text-white bg-transparent rounded-sm'/></>
 			)}
 		</nav>
 	);
