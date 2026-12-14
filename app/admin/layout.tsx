@@ -32,17 +32,14 @@ export default async function AdminLayout({
 
 	return (
 		<div>
-			<SidebarProvider>
+			<SidebarProvider className="bg-white">
 				<AdminSidebar />
 				<SidebarInset>
 					<header className="shrink-0">
-						<Navbar/>
-						
+						<Navbar />
 					</header>
 
-					<main className="min-w-full min-h-full">
-						{children}
-					</main>
+					<main className="min-w-full min-h-full">{children}</main>
 				</SidebarInset>
 			</SidebarProvider>
 		</div>
