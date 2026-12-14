@@ -1,16 +1,18 @@
-"use client";
-
 import { LogoutButton } from "@/components/features/auth/LogoutButton";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuBadge, SidebarMenuItem, SidebarSeparator } from "@/components/ui/sidebar";
+import { auth } from "@/lib/auth";
 import { authClient } from "@/lib/auth-client";
 import { Headset, History, LayoutDashboard, Mail, MessageCircleMore, Package2, ReceiptText, Settings2, Users } from "lucide-react";
+import { headers } from "next/headers";
 import Link from "next/link";
 
-export default function AdminSidebar() {
-	const { data: session } = authClient.useSession();
+export default async function AdminSidebar() {
+	const session = await auth.api.getSession({
+			headers: await headers(),
+		});
 	return (
 		<Sidebar className="py-5 px-3">
 			<SidebarHeader className="flex flex-row items-center p-5 border rounded-xl">
