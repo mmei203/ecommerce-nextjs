@@ -6,7 +6,7 @@ import { authClient } from "@/lib/auth-client";
 export default function Profile() {
 	const { data: session } = authClient.useSession();
    return (
-			<div className="p-4 flex gap-5 mx-6 mt-5 border rounded-xl">
+			<div className="p-4 flex gap-5 mx-6 mt-5 lg:m-0 border rounded-xl">
 				<Avatar className="size-15">
 					<AvatarFallback className="font-semibold text-primary text-lg">
 						{session?.user.name.slice(0,2) || <User/>}
