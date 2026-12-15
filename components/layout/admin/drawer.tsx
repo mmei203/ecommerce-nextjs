@@ -7,7 +7,6 @@ import { Separator } from "@base-ui/react";
 import {
 	Menu,
 	LayoutDashboardIcon,
-	HeadsetIcon,
 	SettingsIcon,
 	Package2,
 	ReceiptText,
