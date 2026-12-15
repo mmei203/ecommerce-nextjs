@@ -98,7 +98,7 @@ export default async function AdminSidebar() {
 						<SidebarGroupLabel>{content.label}</SidebarGroupLabel>
 						<SidebarMenu>
 							{content.items.map((item) => (
-								<SidebarMenuItem>
+								<SidebarMenuItem key={item.title}>
 									<Link href={item.url}>
 										<Button
 											variant="ghost"
