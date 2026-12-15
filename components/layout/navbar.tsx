@@ -1,12 +1,12 @@
-"use client";
+"use client"
 import {
 	Building2
 } from "lucide-react";
 import Link from "next/link";
 import { useMediaQuery } from "@/hooks/mediaQuery";
-import { authClient } from "@/lib/auth-client";
 import AdminDrawer from "./admin/drawer";
 import { SidebarTrigger } from "../ui/sidebar";
+import { authClient } from "@/lib/auth-client";
 
 export default function Navbar() {
 	const isDesktop = useMediaQuery("(min-width: 768px)");

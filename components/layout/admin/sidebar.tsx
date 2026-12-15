@@ -1,140 +1,119 @@
-"use client";
-
 import { LogoutButton } from "@/components/features/auth/LogoutButton";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import Profile from "@/components/features/profiles";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuBadge, SidebarMenuItem, SidebarSeparator } from "@/components/ui/sidebar";
-import { authClient } from "@/lib/auth-client";
-import { Headset, History, LayoutDashboard, Mail, MessageCircleMore, Package2, ReceiptText, Settings2, Users } from "lucide-react";
+import {
+	Sidebar,
+	SidebarContent,
+	SidebarGroup,
+	SidebarGroupLabel,
+	SidebarMenu,
+	SidebarMenuItem,
+} from "@/components/ui/sidebar";
+import {
+	Headset,
+	History,
+	LayoutDashboard,
+	Mail,
+	MessageCircleMore,
+	Package2,
+	ReceiptText,
+	Settings2,
+	Users,
+} from "lucide-react";
 import Link from "next/link";
 
-export default function AdminSidebar() {
-	const { data: session } = authClient.useSession();
+export default async function AdminSidebar() {
+	const adminBaseURI = "/admin";
+
+	const contents = [
+		{
+			label: "MAIN CONTENT",
+			items: [
+				{
+					title: "Dashboard",
+					icon: <LayoutDashboard className="size-7" />,
+					url: `${adminBaseURI}`,
+				},
+				{
+					title: "Customers",
+					icon: <Users className="size-7" />,
+					url: `${adminBaseURI}/customers`,
+				},
+				{
+					title: "Products",
+					icon: <Package2 className="size-7" />,
+					url: `${adminBaseURI}/products`,
+				},
+				{
+					title: "Transactions",
+					icon: <ReceiptText className="size-7" />,
+					url: `${adminBaseURI}/transactions`,
+				},
+				{
+					title: "History",
+					icon: <History className="size-7" />,
+					url: `${adminBaseURI}/history`,
+				},
+			],
+		},
+		{
+			label: "SUPPORTS",
+			items: [
+				{
+					title: "Chat",
+					icon: <MessageCircleMore className="size-7" />,
+					url: `${adminBaseURI}/chats`,
+				},
+				{
+					title: "Support Tickets",
+					icon: <Headset className="size-7" />,
+					url: `${adminBaseURI}/supports`,
+				},
+				{
+					title: "Email",
+					icon: <Mail className="size-7" />,
+					url: `${adminBaseURI}/emails`,
+				},
+			],
+		},
+		{
+			label: "SETTINGS",
+			items: [
+				{
+					title: "Settings",
+					icon: <Settings2 className="size-7" />,
+					url: `${adminBaseURI}/settings`,
+				},
+			],
+		},
+	];
+
 	return (
 		<Sidebar className="py-5 px-3">
-			<SidebarHeader className="flex flex-row items-center p-5 border rounded-xl">
-				<Avatar className="size-15">
-					<AvatarFallback className="font-semibold text-primary text-lg">
-						{session?.user.name?.slice(0, 2)}
-					</AvatarFallback>
-				</Avatar>
-				<div>
-					<h3 className="font-semibold text-primary">{session?.user.name}</h3>
-					<p className="text-xs text-muted-foreground">{session?.user.email}</p>
-				</div>
-			</SidebarHeader>
+			<Profile />
 			<SidebarContent className="pt-3">
-				<SidebarGroup>
-					<SidebarGroupLabel>MAIN CONTENT</SidebarGroupLabel>
-					<SidebarMenu>
-						<SidebarMenuItem>
-							<Link href="/">
-								<Button
-									variant="ghost"
-									className="w-full py-7 px-5 flex justify-start gap-4"
-								>
-									<LayoutDashboard className="size-7" /> Dashboard
-								</Button>
-							</Link>
-						</SidebarMenuItem>
-						<SidebarMenuItem>
-							<Link href="/">
-								<Button
-									variant="ghost"
-									className="w-full py-7 px-5 flex justify-start gap-4"
-								>
-									<Users className="size-7" /> Customers
-								</Button>
-							</Link>
-						</SidebarMenuItem>
-						<SidebarMenuItem>
-							<Link href="/">
-								<Button
-									variant="ghost"
-									className="w-full py-7 px-5 flex justify-start gap-4"
-								>
-									<Package2 className="size-7" /> Products
-								</Button>
-							</Link>
-						</SidebarMenuItem>
-						<SidebarMenuItem>
-							<Link href="/">
-								<Button
-									variant="ghost"
-									className="w-full py-7 px-5 flex justify-start gap-4"
-								>
-									<ReceiptText className="size-7" /> Transactions
-								</Button>
-							</Link>
-						</SidebarMenuItem>
-						<SidebarMenuItem>
-							<Link href="/">
-								<Button
-									variant="ghost"
-									className="w-full py-7 px-5 flex justify-start gap-4"
-								>
-									<History className="size-7" /> History
-								</Button>
-							</Link>
-						</SidebarMenuItem>
-					</SidebarMenu>
+			{contents.map((content) => (
+					<SidebarGroup key={content.label}>
+						<SidebarGroupLabel>{content.label}</SidebarGroupLabel>
+						<SidebarMenu>
+							{content.items.map((item) => (
+								<SidebarMenuItem>
+									<Link href={item.url}>
+										<Button
+											variant="ghost"
+											className="w-full py-7 px-5 flex justify-start gap-4"
+										>
+											{item.icon} {item.title}
+										</Button>
+									</Link>
+								</SidebarMenuItem>
+							))}
+						</SidebarMenu>
+						<Separator/>
 				</SidebarGroup>
-				<Separator />
-				<SidebarGroup className="pt-3">
-					<SidebarGroupLabel>SUPPORT</SidebarGroupLabel>
-					<SidebarMenu>
-						<SidebarMenuItem>
-							<Link href="/">
-								<Button
-									variant="ghost"
-									className="w-full py-7 px-5 flex justify-start gap-4"
-								>
-									<MessageCircleMore className="size-7" /> Chat
-								</Button>
-							</Link>
-						</SidebarMenuItem>
-						<SidebarMenuItem>
-							<Link href="/">
-								<Button
-									variant="ghost"
-									className="w-full py-7 px-5 flex justify-start gap-4"
-								>
-									<Headset className="size-7" /> Support Ticket
-								</Button>
-							</Link>
-						</SidebarMenuItem>
-						<SidebarMenuItem>
-							<Link href="/">
-								<Button
-									variant="ghost"
-									className="w-full py-7 px-5 flex justify-start gap-4"
-								>
-									<Mail className="size-7" /> Email
-								</Button>
-							</Link>
-						</SidebarMenuItem>
-					</SidebarMenu>
-				</SidebarGroup>
-				<Separator />
-				<SidebarGroup className="pt-3">
-					<SidebarGroupLabel>SETTINGS</SidebarGroupLabel>
-					<SidebarMenu>
-						<SidebarMenuItem>
-							<Link href="/">
-								<Button
-									variant="ghost"
-									className="w-full py-7 px-5 flex justify-start gap-4"
-								>
-									<Settings2 className="size-7" /> Settings
-								</Button>
-							</Link>
-						</SidebarMenuItem>
-						<SidebarMenuItem>
-							<LogoutButton redirectTo={"/login"}/>
-						</SidebarMenuItem>
-					</SidebarMenu>
-				</SidebarGroup>
+			))}
+				<LogoutButton redirectTo="/login"/>
 			</SidebarContent>
 		</Sidebar>
 	);
