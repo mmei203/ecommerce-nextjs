@@ -10,6 +10,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 
 export default async function AdminSidebar() {
+	const adminBaseURI = "/admin"
 	const session = await auth.api.getSession({
 			headers: await headers(),
 		});
@@ -31,7 +32,7 @@ export default async function AdminSidebar() {
 					<SidebarGroupLabel>MAIN CONTENT</SidebarGroupLabel>
 					<SidebarMenu>
 						<SidebarMenuItem>
-							<Link href="/">
+							<Link href={adminBaseURI}>
 								<Button
 									variant="ghost"
 									className="w-full py-7 px-5 flex justify-start gap-4"
@@ -41,7 +42,7 @@ export default async function AdminSidebar() {
 							</Link>
 						</SidebarMenuItem>
 						<SidebarMenuItem>
-							<Link href="/">
+							<Link href={adminBaseURI + "/customers"}>
 								<Button
 									variant="ghost"
 									className="w-full py-7 px-5 flex justify-start gap-4"
@@ -51,7 +52,7 @@ export default async function AdminSidebar() {
 							</Link>
 						</SidebarMenuItem>
 						<SidebarMenuItem>
-							<Link href="/">
+							<Link href={adminBaseURI + "/products"}>
 								<Button
 									variant="ghost"
 									className="w-full py-7 px-5 flex justify-start gap-4"
@@ -61,7 +62,7 @@ export default async function AdminSidebar() {
 							</Link>
 						</SidebarMenuItem>
 						<SidebarMenuItem>
-							<Link href="/">
+							<Link href={adminBaseURI + "/transactions"}>
 								<Button
 									variant="ghost"
 									className="w-full py-7 px-5 flex justify-start gap-4"
@@ -71,7 +72,7 @@ export default async function AdminSidebar() {
 							</Link>
 						</SidebarMenuItem>
 						<SidebarMenuItem>
-							<Link href="/">
+							<Link href={adminBaseURI + "/history"}>
 								<Button
 									variant="ghost"
 									className="w-full py-7 px-5 flex justify-start gap-4"
@@ -87,7 +88,7 @@ export default async function AdminSidebar() {
 					<SidebarGroupLabel>SUPPORT</SidebarGroupLabel>
 					<SidebarMenu>
 						<SidebarMenuItem>
-							<Link href="/">
+							<Link href={adminBaseURI + "/chats"}>
 								<Button
 									variant="ghost"
 									className="w-full py-7 px-5 flex justify-start gap-4"
@@ -97,7 +98,7 @@ export default async function AdminSidebar() {
 							</Link>
 						</SidebarMenuItem>
 						<SidebarMenuItem>
-							<Link href="/">
+							<Link href={adminBaseURI + "/supports"}>
 								<Button
 									variant="ghost"
 									className="w-full py-7 px-5 flex justify-start gap-4"
@@ -107,7 +108,7 @@ export default async function AdminSidebar() {
 							</Link>
 						</SidebarMenuItem>
 						<SidebarMenuItem>
-							<Link href="/">
+							<Link href={adminBaseURI + "/emails"}>
 								<Button
 									variant="ghost"
 									className="w-full py-7 px-5 flex justify-start gap-4"
@@ -123,7 +124,7 @@ export default async function AdminSidebar() {
 					<SidebarGroupLabel>SETTINGS</SidebarGroupLabel>
 					<SidebarMenu>
 						<SidebarMenuItem>
-							<Link href="/">
+							<Link href={adminBaseURI + "/settings"}>
 								<Button
 									variant="ghost"
 									className="w-full py-7 px-5 flex justify-start gap-4"
@@ -133,7 +134,7 @@ export default async function AdminSidebar() {
 							</Link>
 						</SidebarMenuItem>
 						<SidebarMenuItem>
-							<LogoutButton redirectTo={"/login"}/>
+							<LogoutButton redirectTo={"/login"} />
 						</SidebarMenuItem>
 					</SidebarMenu>
 				</SidebarGroup>

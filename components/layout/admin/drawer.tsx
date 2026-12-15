@@ -15,11 +15,20 @@ import {
 	Users,
 } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 
 export default function AdminDrawer() {
+	const adminBaseURI = "/admin"
+
+	const [open, setOpen] = useState(false)
 	const { data: session } = authClient.useSession();
 	return (
-		<Drawer swipeDirection="down" showSwipeHandle>
+		<Drawer
+			swipeDirection="down"
+			showSwipeHandle
+			open={open}
+			onOpenChange={setOpen}
+		>
 			<DrawerTrigger render={<Button />}>
 				<Menu className="size-8 stroke-2 text-white" />
 			</DrawerTrigger>
@@ -39,10 +48,11 @@ export default function AdminDrawer() {
 				</div>
 				<div className="py-1 px-4">
 					<div className="">
-						<Link href="/admin" className="w-full ">
+						<Link href={adminBaseURI} className="w-full ">
 							<Button
 								className="w-full p-6 justify-start gap-4 my-4"
 								variant="ghost"
+								onClick={() => setOpen(false)}
 							>
 								<LayoutDashboardIcon className="size-7 " /> Dashboard
 							</Button>
@@ -50,10 +60,11 @@ export default function AdminDrawer() {
 						<Separator />
 					</div>
 					<div className="">
-						<Link href="/admin/customers" className="w-full ">
+						<Link href={adminBaseURI + "/customers"} className="w-full ">
 							<Button
 								className="w-full p-6 justify-start gap-4 my-4"
 								variant="ghost"
+								onClick={() => setOpen(false)}
 							>
 								<Users className="size-7 " /> Customers
 							</Button>
@@ -61,10 +72,11 @@ export default function AdminDrawer() {
 						<Separator />
 					</div>
 					<div className="">
-						<Link href="/admin/products" className="w-full ">
+						<Link href={adminBaseURI + "/products"} className="w-full ">
 							<Button
 								className="w-full p-6 justify-start gap-4 my-4"
 								variant="ghost"
+								onClick={() => setOpen(false)}
 							>
 								<Package2 className="size-7 " /> Products
 							</Button>
@@ -72,10 +84,11 @@ export default function AdminDrawer() {
 						<Separator />
 					</div>
 					<div className="">
-						<Link href="/admin/transactions" className="w-full ">
+						<Link href={adminBaseURI + "/transactions"} className="w-full ">
 							<Button
 								className="w-full p-6 justify-start gap-4 my-4"
 								variant="ghost"
+								onClick={() => setOpen(false)}
 							>
 								<ReceiptText className="size-7 " /> Transactions
 							</Button>
@@ -83,10 +96,11 @@ export default function AdminDrawer() {
 						<Separator />
 					</div>
 					<div className="">
-						<Link href="/admin/chat" className="w-full ">
+						<Link href={adminBaseURI + "/chats"} className="w-full ">
 							<Button
 								className="w-full p-6 justify-start gap-4 my-4"
 								variant="ghost"
+								onClick={() => setOpen(false)}
 							>
 								<HeadsetIcon className="size-7 " /> Chat
 							</Button>
@@ -94,10 +108,11 @@ export default function AdminDrawer() {
 						<Separator />
 					</div>
 					<div className="">
-						<Link href="/admin/setting" className="w-full ">
+						<Link href={adminBaseURI + "/settings"} className="w-full ">
 							<Button
 								className="w-full p-6 justify-start gap-4 my-4"
 								variant="ghost"
+								onClick={() => setOpen(false)}
 							>
 								<SettingsIcon className="size-7 " /> Settings
 							</Button>
