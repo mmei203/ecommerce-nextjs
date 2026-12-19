@@ -81,3 +81,23 @@ model Verification {
   @@index([identifier])
   @@map("verification")
 }
+
+
+model Products {
+  id            String     @id       @default(uuid())
+  name          String     @unique
+  description   String
+  brand         String     @unique
+  category      String     @unique
+  price         Int
+  stock         Int
+  status        ProductStatus       @default(OUTOFSTOCK)
+  imageUrl      String
+  variant       String
+
+}
+
+enum ProductStatus {
+  INSTOCK       @map("In Stock")
+  OUTOFSTOCK    @map("Out of Stock")
+}
