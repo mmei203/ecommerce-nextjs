@@ -1,12 +1,6 @@
-export const instant = false;
-
 import AdminSidebar from "@/components/layout/admin/sidebar";
 import Navbar from "@/components/layout/navbar";
-import {
-	SidebarInset,
-	SidebarProvider,
-	SidebarTrigger,
-} from "@/components/ui/sidebar";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
