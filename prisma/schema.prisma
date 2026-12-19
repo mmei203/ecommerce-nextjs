@@ -91,11 +91,11 @@ model Products {
   category      String     @unique
   price         Int
   stock         Int
-  status        ProductStatus       @default(OUTOFSTOCK)
+  status        ProductStatus        @default(OUTOFSTOCK)
   imageUrl      String
   variant       String
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
 
 }
 
