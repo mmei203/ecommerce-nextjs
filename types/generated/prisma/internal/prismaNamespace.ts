@@ -903,7 +903,9 @@ export const ProductsScalarFieldEnum = {
   stock: 'stock',
   status: 'status',
   imageUrl: 'imageUrl',
-  variant: 'variant'
+  variant: 'variant',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type ProductsScalarFieldEnum = (typeof ProductsScalarFieldEnum)[keyof typeof ProductsScalarFieldEnum]

@@ -47,6 +47,8 @@ export type ProductsMinAggregateOutputType = {
   status: $Enums.ProductStatus | null
   imageUrl: string | null
   variant: string | null
+  createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type ProductsMaxAggregateOutputType = {
@@ -60,6 +62,8 @@ export type ProductsMaxAggregateOutputType = {
   status: $Enums.ProductStatus | null
   imageUrl: string | null
   variant: string | null
+  createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type ProductsCountAggregateOutputType = {
@@ -73,6 +77,8 @@ export type ProductsCountAggregateOutputType = {
   status: number
   imageUrl: number
   variant: number
+  createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -98,6 +104,8 @@ export type ProductsMinAggregateInputType = {
   status?: true
   imageUrl?: true
   variant?: true
+  createdAt?: true
+  updatedAt?: true
 }
 
 export type ProductsMaxAggregateInputType = {
@@ -111,6 +119,8 @@ export type ProductsMaxAggregateInputType = {
   status?: true
   imageUrl?: true
   variant?: true
+  createdAt?: true
+  updatedAt?: true
 }
 
 export type ProductsCountAggregateInputType = {
@@ -124,6 +134,8 @@ export type ProductsCountAggregateInputType = {
   status?: true
   imageUrl?: true
   variant?: true
+  createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -224,6 +236,8 @@ export type ProductsGroupByOutputType = {
   status: $Enums.ProductStatus
   imageUrl: string
   variant: string
+  createdAt: Date
+  updatedAt: Date
   _count: ProductsCountAggregateOutputType | null
   _avg: ProductsAvgAggregateOutputType | null
   _sum: ProductsSumAggregateOutputType | null
@@ -260,6 +274,8 @@ export type ProductsWhereInput = {
   status?: Prisma.EnumProductStatusFilter<"Products"> | $Enums.ProductStatus
   imageUrl?: Prisma.StringFilter<"Products"> | string
   variant?: Prisma.StringFilter<"Products"> | string
+  createdAt?: Prisma.DateTimeFilter<"Products"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Products"> | Date | string
 }
 
 export type ProductsOrderByWithRelationInput = {
@@ -273,6 +289,8 @@ export type ProductsOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   variant?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ProductsWhereUniqueInput = Prisma.AtLeast<{
@@ -289,6 +307,8 @@ export type ProductsWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumProductStatusFilter<"Products"> | $Enums.ProductStatus
   imageUrl?: Prisma.StringFilter<"Products"> | string
   variant?: Prisma.StringFilter<"Products"> | string
+  createdAt?: Prisma.DateTimeFilter<"Products"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Products"> | Date | string
 }, "id" | "name" | "brand" | "category">
 
 export type ProductsOrderByWithAggregationInput = {
@@ -302,6 +322,8 @@ export type ProductsOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   variant?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProductsCountOrderByAggregateInput
   _avg?: Prisma.ProductsAvgOrderByAggregateInput
   _max?: Prisma.ProductsMaxOrderByAggregateInput
@@ -323,6 +345,8 @@ export type ProductsScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumProductStatusWithAggregatesFilter<"Products"> | $Enums.ProductStatus
   imageUrl?: Prisma.StringWithAggregatesFilter<"Products"> | string
   variant?: Prisma.StringWithAggregatesFilter<"Products"> | string
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Products"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Products"> | Date | string
 }
 
 export type ProductsCreateInput = {
@@ -336,6 +360,8 @@ export type ProductsCreateInput = {
   status?: $Enums.ProductStatus
   imageUrl: string
   variant: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type ProductsUncheckedCreateInput = {
@@ -349,6 +375,8 @@ export type ProductsUncheckedCreateInput = {
   status?: $Enums.ProductStatus
   imageUrl: string
   variant: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type ProductsUpdateInput = {
@@ -362,6 +390,8 @@ export type ProductsUpdateInput = {
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   variant?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ProductsUncheckedUpdateInput = {
@@ -375,6 +405,8 @@ export type ProductsUncheckedUpdateInput = {
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   variant?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ProductsCreateManyInput = {
@@ -388,6 +420,8 @@ export type ProductsCreateManyInput = {
   status?: $Enums.ProductStatus
   imageUrl: string
   variant: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type ProductsUpdateManyMutationInput = {
@@ -401,6 +435,8 @@ export type ProductsUpdateManyMutationInput = {
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   variant?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ProductsUncheckedUpdateManyInput = {
@@ -414,6 +450,8 @@ export type ProductsUncheckedUpdateManyInput = {
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   variant?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ProductsCountOrderByAggregateInput = {
@@ -427,6 +465,8 @@ export type ProductsCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   variant?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ProductsAvgOrderByAggregateInput = {
@@ -445,6 +485,8 @@ export type ProductsMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   variant?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ProductsMinOrderByAggregateInput = {
@@ -458,6 +500,8 @@ export type ProductsMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   variant?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ProductsSumOrderByAggregateInput = {
@@ -490,6 +534,8 @@ export type ProductsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   status?: boolean
   imageUrl?: boolean
   variant?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
 }, ExtArgs["result"]["products"]>
 
 export type ProductsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -503,6 +549,8 @@ export type ProductsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   status?: boolean
   imageUrl?: boolean
   variant?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
 }, ExtArgs["result"]["products"]>
 
 export type ProductsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -516,6 +564,8 @@ export type ProductsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   status?: boolean
   imageUrl?: boolean
   variant?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
 }, ExtArgs["result"]["products"]>
 
 export type ProductsSelectScalar = {
@@ -529,9 +579,11 @@ export type ProductsSelectScalar = {
   status?: boolean
   imageUrl?: boolean
   variant?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type ProductsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "brand" | "category" | "price" | "stock" | "status" | "imageUrl" | "variant", ExtArgs["result"]["products"]>
+export type ProductsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "brand" | "category" | "price" | "stock" | "status" | "imageUrl" | "variant" | "createdAt" | "updatedAt", ExtArgs["result"]["products"]>
 
 export type $ProductsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Products"
@@ -547,6 +599,8 @@ export type $ProductsPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     status: $Enums.ProductStatus
     imageUrl: string
     variant: string
+    createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["products"]>
   composites: {}
 }
@@ -980,6 +1034,8 @@ export interface ProductsFieldRefs {
   readonly status: Prisma.FieldRef<"Products", 'ProductStatus'>
   readonly imageUrl: Prisma.FieldRef<"Products", 'String'>
   readonly variant: Prisma.FieldRef<"Products", 'String'>
+  readonly createdAt: Prisma.FieldRef<"Products", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Products", 'DateTime'>
 }
     
 

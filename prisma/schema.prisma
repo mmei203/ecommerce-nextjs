@@ -94,6 +94,8 @@ model Products {
   status        ProductStatus       @default(OUTOFSTOCK)
   imageUrl      String
   variant       String
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
 
 }
 
